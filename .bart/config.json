@@ -1,0 +1,6 @@
+{
+  "maxAttempts": 3,
+  "workerCount": 3,
+  "debug": true,
+  "noColor": false
+}

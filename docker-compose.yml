@@ -1,0 +1,47 @@
+services:
+  bart:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Starts as root to apply firewall, then drops to bart (UID 1000) via gosu
+    cap_add:
+      - NET_ADMIN   # required for iptables/ipset in init-firewall.sh
+      - NET_RAW
+      - SETUID      # required for gosu to drop from root → bart
+      - SETGID
+    cap_drop:
+      - ALL
+    # no-new-privileges NOT set — sudo must work for the firewall script
+
+    # Resolve host.docker.internal to the Docker host IP (macOS Docker Desktop)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CLAUDE_TELEMETRY_DISABLED=true
+
+    volumes:
+      # Dedicated data directory for autonomous.db (via symlink /app/autonomous.db → /data/autonomous.db)
+      - ./data:/data
+
+      # Named volume for claude CLI auth/config cache
+      - bart-home:/home/bart
+
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 4G
+
+    restart: "no"
+    networks:
+      - bart-net
+
+networks:
+  bart-net:
+    driver: bridge
+
+volumes:
+  bart-home:

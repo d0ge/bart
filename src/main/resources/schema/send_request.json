@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "repeater",
+        "issues",
+        "organizer"
+      ],
+      "description": "The data source to retrieve the request from. For issues use sitemap, for organizer use organizer",
+      "default": "sitemap"
+    },
+    "id": {
+      "type": "string",
+      "description": "The ID of the request item to send (supports Base36 strings for sitemap or decimal integers for organizer)"
+    },
+    "method": {
+      "type": "string",
+      "description": "Optional HTTP method to change the request method (e.g., GET, POST, PUT, DELETE)"
+    },
+    "path": {
+      "type": "string",
+      "description": "Optional path to change the request path (e.g., /api/v2/users). This will remove all existing URL parameters."
+    },
+    "body": {
+      "type": "string",
+      "description": "Optional request body to replace the entire body content"
+    },
+    "parameter": {
+      "type": "object",
+      "description": "Optional parameter to add or update in the request",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "URL",
+            "COOKIE",
+            "BODY"
+          ],
+          "description": "The type of parameter to modify (Burp's HttpParameterType enum values)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The parameter name"
+        },
+        "value": {
+          "type": "string",
+          "description": "The parameter value"
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "value"
+      ]
+    },
+    "headers": {
+      "type": "array",
+      "description": "Optional HTTP headers to modify in the request",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "ADD",
+              "REMOVE",
+              "UPDATE"
+            ],
+            "description": "The action to perform on the header"
+          },
+          "name": {
+            "type": "string",
+            "description": "The header name"
+          },
+          "value": {
+            "type": "string",
+            "description": "The header value (not required for REMOVE action)"
+          }
+        },
+        "required": [
+          "action",
+          "name"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source",
+    "id"
+  ]
+}

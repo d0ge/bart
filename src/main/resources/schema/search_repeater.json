@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["pattern"],
+  "properties": {
+    "pattern": {
+      "type": "string",
+      "description": "Java regex pattern to search for in request and response"
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional repeater item ID. If omitted, all items are searched."
+    },
+    "context_chars": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 100,
+      "description": "Number of characters of context to show before and after each match"
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Number of hits to skip for pagination"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "description": "Maximum number of hits to return"
+    }
+  }
+}

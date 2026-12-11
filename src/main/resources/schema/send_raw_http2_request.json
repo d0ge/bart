@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "httpService": {
+      "type": "object",
+      "description": "The HTTP service to send the request to",
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "The hostname or IP address for the service"
+        },
+        "port": {
+          "type": "integer",
+          "description": "The port number for the service"
+        },
+        "secure": {
+          "type": "boolean",
+          "description": "True if HTTPS/TLS should be used, false for plain HTTP",
+          "default": true
+        }
+      },
+      "required": [
+        "host",
+        "port"
+      ]
+    },
+    "headers": {
+      "type": "array",
+      "description": "HTTP/2 headers to send. Must include required pseudo-headers: :method, :path, :scheme, :authority",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Header name (e.g. ':method', ':path', 'content-type')"
+          },
+          "value": {
+            "type": "string",
+            "description": "Header value"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    },
+    "body": {
+      "type": "string",
+      "description": "Optional request body"
+    }
+  },
+  "required": [
+    "httpService",
+    "headers"
+  ]
+}

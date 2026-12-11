@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The ID of the custom issue to update"
+    },
+    "name": {
+      "type": "string",
+      "description": "Updated name of the issue (optional)"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "INFORMATION", "FALSE_POSITIVE"],
+      "description": "Updated severity level (optional)"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["CERTAIN", "FIRM", "TENTATIVE"],
+      "description": "Updated confidence level (optional)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Updated general description (optional)"
+    },
+    "detail": {
+      "type": "string",
+      "description": "Updated detail about this specific instance (optional)"
+    },
+    "background": {
+      "type": "string",
+      "description": "Updated background information (optional)"
+    },
+    "remediation": {
+      "type": "string",
+      "description": "Updated remediation steps (optional)"
+    },
+    "remediation_background": {
+      "type": "string",
+      "description": "Updated remediation background (optional)"
+    },
+    "references": {
+      "type": "array",
+      "description": "Updated list of reference URLs or titles (optional)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_source": {
+      "type": "string",
+      "enum": [
+        "repeater",
+        "organizer"
+      ],
+      "description": "Data source to pull updated request/response evidence from (e.g. 'organizer', 'repeater'). Must be provided together with updated_id."
+    },
+    "updated_id": {
+      "description": "ID of the item in updated_source whose request/response should replace the current evidence. Must be provided together with updated_source."
+    }
+  },
+  "required": ["id"]
+}

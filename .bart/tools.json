@@ -1,0 +1,16 @@
+{
+  "worker": {
+    "--disallowedTools": "mcp__proxy__create_issue,Bash",
+    "--model": "claude-sonnet-4-6",
+    "--effort": "high"
+  },
+  "validator": {
+    "--disallowedTools": "Bash",
+    "--model": "claude-sonnet-4-6",
+    "--effort": "high"
+  },
+  "compact": {
+    "--disallowedTools": "mcp__proxy__*,Bash",
+    "--model": "claude-haiku-4-5"
+  }
+}

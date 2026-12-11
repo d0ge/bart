@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Retrieve a single item by ID. Mutually exclusive with from/to/limit.",
+      "minimum": 0
+    },
+    "from": {
+      "type": "integer",
+      "description": "Return items with ID >= from (inclusive). Used for pagination.",
+      "minimum": 0
+    },
+    "to": {
+      "type": "integer",
+      "description": "Return items with ID <= to (inclusive). Used with from for a range.",
+      "minimum": 0
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of items to return. Applied after from/to filtering.",
+      "minimum": 1
+    }
+  },
+  "required": []
+}

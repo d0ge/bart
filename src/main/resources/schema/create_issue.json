@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "repeater",
+        "issues",
+        "organizer"
+      ],
+      "description": "The data source to retrieve the request/response evidence from (e.g., 'organizer', 'issues')"
+    },
+    "id": {
+      "type": "string",
+      "description": "The ID of the item to use as request/response evidence (supports Base36 strings for issues or decimal integers for organizer)"
+    },
+    "name": {
+      "type": "string",
+      "description": "The name of the issue"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "INFORMATION", "FALSE_POSITIVE"],
+      "description": "The severity level of this issue"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["CERTAIN", "FIRM", "TENTATIVE"],
+      "description": "The confidence level of this finding"
+    },
+    "description": {
+      "type": "string",
+      "description": "General description of the issue type (optional)"
+    },
+    "detail": {
+      "type": "string",
+      "description": "Detailed information about this specific instance (optional)"
+    },
+    "background": {
+      "type": "string",
+      "description": "Background information about the issue type (optional)"
+    },
+    "remediation": {
+      "type": "string",
+      "description": "Remediation steps for this specific instance (optional)"
+    },
+    "remediation_background": {
+      "type": "string",
+      "description": "General remediation background for this issue type (optional)"
+    },
+    "references": {
+      "type": "array",
+      "description": "List of reference URLs or titles (optional)",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["source", "id", "name", "severity", "confidence"]
+}

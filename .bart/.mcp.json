@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "proxy": {
+      "type": "sse",
+      "url": "http://host.docker.internal:1337/sse"
+    },
+    "turbo": {
+      "type": "http",
+      "url": "http://host.docker.internal:31337"
+    }
+  }
+}
